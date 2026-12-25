@@ -64,10 +64,10 @@
 
 <main>
   <h1>Delete Your Data</h1>
-  <p class="updated">Last updated: May 15, 2026</p>
+  <p class="updated">Last updated: December 25, 2026</p>
 
   <div class="highlight">
-    <p>🗑️ Bloqr stores your blocking rules and settings locally on your device. Uninstalling the app deletes all local data immediately. No action required on your end for local data.</p>
+    <p>🗑️ Uninstalling the app immediately deletes everything stored on your device. If you signed in with Google, your account and a copy of your blocking rules and schedules are also on our servers: email us to delete them.</p>
   </div>
 
   <h2>What data Bloqr holds about you</h2>
@@ -83,7 +83,7 @@
     <tbody>
       <tr>
         <td><strong>Blocking rules, schedules, settings, PIN</strong></td>
-        <td>Your device only (MMKV local storage)</td>
+        <td>Your device</td>
         <td>Uninstall the app</td>
         <td><span class="badge badge-green">Instant on uninstall</span></td>
       </tr>
@@ -94,8 +94,14 @@
         <td><span class="badge badge-green">Instant on uninstall</span></td>
       </tr>
       <tr>
-        <td><strong>Google account (Sign in with Google)</strong></td>
-        <td>Google / Supabase</td>
+        <td><strong>Anonymous usage data</strong> (version 1.0.2 and later)</td>
+        <td>Our servers (Supabase)</td>
+        <td>Turn off "Share anonymous usage data" in the app's settings to stop sending it</td>
+        <td>Not linked to you, so it cannot be found or deleted individually</td>
+      </tr>
+      <tr>
+        <td><strong>Account and copy of your app rules and schedules</strong> (only if you signed in with Google)</td>
+        <td>Our servers (Supabase)</td>
         <td>Email us (see below)</td>
         <td><span class="badge badge-yellow">Deleted within 30 days</span></td>
       </tr>
@@ -128,7 +134,7 @@
     <div class="step-num">2</div>
     <div class="step-body">
       <strong>Delete your account and server-side data — send us an email</strong>
-      <span>If you used "Sign in with Google", we hold a minimal profile (email + user ID) in our authentication service. Send a deletion request to <a href="mailto:support@bloqr.app">support@bloqr.app</a> with the subject line <em>"Data Deletion Request"</em> from the Google account you used to sign in. We will delete your account and request removal from RevenueCat within 30 days and confirm by email.</span>
+      <span>If you used "Sign in with Google", we hold your account (account ID, email address, name, and profile picture link) and a copy of your app blocking rules and schedules. Send a deletion request to <a href="mailto:support@bloqr.app">support@bloqr.app</a> with the subject line <em>"Data Deletion Request"</em> from the Google account you used to sign in. We will delete your account and that copy, and request removal from RevenueCat within 30 days and confirm by email.</span>
     </div>
   </div>
 
@@ -144,7 +150,7 @@
   <p>After processing your deletion request, the following may be retained for the periods indicated by law:</p>
   <ul>
     <li><strong>Transaction records</strong> — payment receipts and purchase events may be retained for up to <strong>5 years</strong> to comply with applicable tax and accounting regulations. These records contain no behavioral data — only transaction amounts and dates.</li>
-    <li><strong>Aggregated, anonymised analytics</strong> — if any aggregated crash or performance data was collected by third-party SDKs, it cannot be attributed back to you and is not subject to deletion.</li>
+    <li><strong>Anonymous usage data</strong> — the events and error details described in the <a href="/privacy">Privacy Policy</a> are not linked to your account, so we cannot tell which ones are yours.</li>
   </ul>
 
   <h2>Send a deletion request</h2>
