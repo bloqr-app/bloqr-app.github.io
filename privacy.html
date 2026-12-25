@@ -54,43 +54,52 @@
   <p class="updated">Last updated: December 25, 2026</p>
 
   <div class="highlight">
-    <p>🔒 Bloqr does not collect, store, or transmit any personal data to external servers. Everything stays on your device.</p>
+    <p>🔒 Blocking happens on your device, and you can use Bloqr without an account. Data goes to our servers in two cases: if you sign in with Google, we store your account and a copy of your blocking rules and schedules; and, starting with version 1.0.2, the app sends anonymous usage data, which you can turn off in Settings.</p>
   </div>
 
   <h2>1. Who We Are</h2>
   <p>Bloqr ("we", "our", or "us") is an Android application developed and maintained by an independent developer. You can reach us at <a href="mailto:support@bloqr.app">support@bloqr.app</a>.</p>
 
-  <h2>2. Information We Do NOT Collect</h2>
-  <p>We do not collect, process, or store any of the following:</p>
+  <h2>2. Data We Receive</h2>
+  <p>Our servers are hosted by <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase</a> in the United States. Data is sent over an encrypted connection (HTTPS).</p>
+  <p><strong>If you sign in with Google (optional)</strong>, we store:</p>
   <ul>
-    <li>Your name, email address, or any account credentials</li>
-    <li>Device identifiers, advertising IDs, or IP addresses (by us)</li>
-    <li>Location coordinates or geofence data outside your device</li>
-    <li>The names of apps you block or usage statistics</li>
-    <li>WiFi network names or passwords</li>
-    <li>Any usage or behavioral analytics</li>
+    <li><strong>Your account</strong> — an account ID and the basic profile Google shares with us: email address, name, and profile picture link. We never receive your Google password.</li>
+    <li><strong>A copy of your configuration</strong> — so that you can restore it on another device. It contains your app blocking rules (the names of the apps) and your schedules (names, days, times, and limits). If a schedule is triggered by a place or a WiFi network, it also contains the coordinates and radius of that place or the name of that network. It is updated when you change your rules or schedules.</li>
+    <li><strong>Strict Mode emergency codes</strong> — only if you used this feature in an older version that offered it: a one-way hash of the code, which was also sent to your email address through the email provider Resend.</li>
   </ul>
+  <p>Signing out stops the copying, but does not delete what is already stored. See <a href="#rights">Your Rights</a> to have it deleted.</p>
+  <p><strong>Anonymous usage data (version 1.0.2 and later)</strong> helps us find bugs and improve the app. It is on by default, and you can turn it off in the app's settings under "Share anonymous usage data". It contains:</p>
+  <ul>
+    <li>Events such as opening the app, moving through the first steps, and opening or completing a purchase</li>
+    <li>Which permissions Bloqr has, and how many rules and schedules exist, but not what they contain</li>
+    <li>Technical details of errors in the app</li>
+    <li>App version, Android version, language, and a random ID created when the app is installed. This ID is not your advertising ID and is not stored with your account</li>
+  </ul>
+  <p>As with any internet service, our hosting provider processes your IP address when your device connects to it. We do not store it with the usage data.</p>
+  <p><strong>What we do not receive:</strong> the websites you visit or block, your screen time, the content of your notifications, your PIN, your WiFi passwords, or a history of where you have been.</p>
 
-  <h2>3. Data Stored Locally on Your Device</h2>
-  <p>Bloqr stores the following data <strong>exclusively on your device</strong> using encrypted local storage (MMKV). This data never leaves your device:</p>
+  <h2>3. Data Stored on Your Device</h2>
+  <p>Bloqr keeps the following in the app's private storage, which Android does not let other apps read:</p>
   <ul>
-    <li><strong>Blocking rules and schedules</strong> — apps you've chosen to block, time windows, and trigger conditions</li>
-    <li><strong>App usage statistics</strong> — daily screen time and blocked attempt counts, derived from Android's UsageStats API</li>
+    <li><strong>Blocking rules and schedules</strong> — the apps, websites, and keywords you chose to block, time windows, and trigger conditions, including the places and WiFi networks you configured</li>
+    <li><strong>App usage statistics</strong> — daily screen time and blocked attempt counts, derived from Android's usage data and from Bloqr's own blocks</li>
     <li><strong>Focus session history</strong> — completed Pomodoro sessions and total focus time</li>
-    <li><strong>Location-based triggers</strong> — latitude/longitude and radius you set for geofence schedules</li>
-    <li><strong>WiFi trigger data</strong> — network SSIDs you associate with blocking schedules</li>
-    <li><strong>App preferences</strong> — language, PIN, theme, and feature settings</li>
+    <li><strong>App preferences</strong> — language, PIN, and feature settings</li>
   </ul>
+  <p>Your rules, schedules, statistics, and focus history are not sent to us unless you sign in with Google. If you do, only the app blocking rules and schedules are copied, as described in section 2.</p>
 
   <h2>4. Android Permissions</h2>
   <p>Bloqr requests the following Android permissions, used solely to provide the app's core functionality:</p>
   <ul>
-    <li><strong>Accessibility Service</strong> — detects which app is in the foreground to enforce blocks. This data is processed in real-time and never stored or transmitted.</li>
+    <li><strong>Accessibility Service</strong> — detects which app is in the foreground and, in browsers, reads the address of the open page to enforce blocks. This happens on your device in real time and is never transmitted. When something is blocked, Bloqr keeps a count of attempts on your device.</li>
     <li><strong>Usage Stats</strong> — reads per-app daily screen time to display insights and enforce time limits. Data stays on device.</li>
-    <li><strong>Device Administrator</strong> — optional; used only by Strict Mode to prevent uninstallation during a locked focus session.</li>
-    <li><strong>Notification Listener</strong> — optional; used to block notification distractions during focus sessions.</li>
-    <li><strong>Access Fine Location</strong> — used only when you create a location-based schedule trigger. The location is stored locally; we do not track your movements.</li>
-    <li><strong>Access WiFi State</strong> — reads the current WiFi network name to activate WiFi-based schedule triggers. Not transmitted.</li>
+    <li><strong>Notification access</strong> — optional; used to silence notifications from blocked apps and to count how many notifications you receive. Their content is not stored or transmitted.</li>
+    <li><strong>Display over other apps</strong> — shows the block screen on top of a blocked app.</li>
+    <li><strong>View installed apps</strong> — lists your apps so that you can choose which ones to block. The full list is not transmitted.</li>
+    <li><strong>Location</strong> — optional; used only for schedules triggered by a place or a WiFi network, because Android requires it to read the WiFi network name. Your current location is checked on your device and is not transmitted to us; we do not track your movements. The place you configure is saved with the schedule.</li>
+    <li><strong>Background location ("Allow all the time")</strong> — optional; requested only if you create a schedule triggered by a place or a WiFi network, so that it can turn blocking on and off while Bloqr is closed. The app explains this before asking. It is used only to check your current WiFi network or whether you are inside a place you configured. The check is done on your device, is not shared with anyone, and is never used for ads or analytics. You can decline it or turn it off at any time in Android Settings; these schedules will then work only while the app is open.</li>
+    <li><strong>WiFi state</strong> — reads the name of the current WiFi network to activate WiFi-based schedules. The current network is not transmitted; the network names you configure are saved with the schedule.</li>
     <li><strong>Foreground Service</strong> — keeps the blocking service active in the background while blocking is enabled.</li>
   </ul>
 
@@ -106,7 +115,11 @@
     <li>
       <strong>RevenueCat</strong> — manages the optional one-time support purchase and recognizes past purchases and subscriptions.
       RevenueCat may process a pseudonymous user identifier and purchase metadata.
-      See <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat's Privacy Policy</a>.
+      If you sign in with Google, it also receives your account ID and email address. See <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat's Privacy Policy</a>.
+    </li>
+    <li>
+      <strong>Google Sign-In</strong> — optional; confirms your identity if you choose to sign in. Google may collect data in accordance with
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.
     </li>
     <li>
       <strong>Google Maps SDK for Android</strong> — renders the map used to select geofence locations.
@@ -118,11 +131,13 @@
   <h2>6. Children's Privacy</h2>
   <p>Bloqr is not directed at children under the age of 13. We do not knowingly collect personal information from children. If you believe a child has provided personal information through a third-party SDK integrated with the app, please contact us at <a href="mailto:support@bloqr.app">support@bloqr.app</a>.</p>
 
-  <h2>7. Data Security</h2>
-  <p>All data stored by Bloqr is written to MMKV encrypted local storage on your Android device. We do not operate servers, databases, or cloud infrastructure that receives your data. Your blocking rules and usage stats are as secure as your device itself.</p>
+  <h2>7. Data Security and Retention</h2>
+  <p>Data on your device stays in the app's private storage and is as secure as your device itself. On our servers, database rules allow each account to access only its own configuration, and the app can send usage data but cannot read it back.</p>
+  <p>We keep your account and the copy of your configuration until you ask us to delete them. Anonymous usage data has no fixed retention period.</p>
 
-  <h2>8. Your Rights</h2>
-  <p>Because we do not collect or hold your personal data, there is nothing for us to delete, export, or correct on our end. To erase all Bloqr data, simply uninstall the app — this removes all locally stored data from your device.</p>
+  <h2 id="rights">8. Your Rights</h2>
+  <p>You can ask us for access to the data linked to your account, or to correct, export, or delete it, by writing to <a href="mailto:support@bloqr.app">support@bloqr.app</a> from the address you used to sign in. The <a href="/data-deletion/">Delete Your Data</a> page explains the steps and time frames.</p>
+  <p>Uninstalling the app erases the data stored on your device, but not your account or the copy on our servers. We cannot find the anonymous usage data of a specific person, because it is not linked to an account; to stop sending it, turn it off in the app's settings.</p>
 
   <h2>9. Changes to This Policy</h2>
   <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated "Last updated" date. Continued use of the app after changes constitutes acceptance of the revised policy.</p>
