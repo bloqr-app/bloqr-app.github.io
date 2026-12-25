@@ -338,20 +338,12 @@
       border-color: var(--orange);
       box-shadow: 0 22px 64px rgba(255,123,62,0.16);
     }
-    .price-badge {
-      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
-      background: var(--orange); color: #fff; font-size: 11px;
-      font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
-      padding: 5px 18px; border-radius: 20px; white-space: nowrap;
-    }
     .price-name { font-size: 13px; font-weight: 700; color: var(--sub); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
     .price-amount { font-size: 44px; font-weight: 900; letter-spacing: -2px; margin-bottom: 6px; }
     .price-period { font-size: 13px; color: var(--sub); margin-bottom: 28px; }
     .price-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
     .price-features li { font-size: 14px; color: var(--sub); display: flex; align-items: flex-start; gap: 10px; }
     .price-features li::before { content: "✓"; color: var(--teal); font-weight: 800; flex-shrink: 0; }
-    .price-features li.no::before { content: "✗"; color: var(--dim); }
-    .price-features li.no { color: var(--dim); }
     .price-cta {
       display: block; padding: 14px; border-radius: 12px;
       margin-top: auto;
@@ -362,7 +354,6 @@
     .price-cta.primary:hover { box-shadow: 0 10px 28px rgba(255,123,62,0.35); }
     .price-cta:active { transform: scale(0.97); }
     .price-cta.primary { background: var(--orange); color: #fff; }
-    .price-cta.secondary { background: var(--border); color: var(--text); }
 
     /* ── CTA Banner ────────────────────────────────────────── */
     .cta-banner {
@@ -426,7 +417,6 @@
 
       .pricing { padding: 60px 24px 80px; }
       .pricing-grid { grid-template-columns: 1fr; }
-      .price-card.featured { margin-top: 20px; }
 
       .cta-banner { margin: 0 24px 72px; padding: 56px 24px; }
 
@@ -478,7 +468,7 @@
         <span class="trust-sep">·</span>
         <span class="trust-item">📴 Works offline</span>
         <span class="trust-sep">·</span>
-        <span class="trust-item">✅ No ads on Pro</span>
+        <span class="trust-item">✅ No ads</span>
       </div>
     </div>
   </div>
@@ -631,41 +621,33 @@
 <!-- PRICING -->
 <section class="pricing" id="pricing">
   <p class="section-label" data-reveal>Pricing</p>
-  <h2 class="section-title">Start free. Go Pro<br>when you're ready.</h2>
+  <h2 class="section-title">Every feature is free.<br>Supporting is optional.</h2>
   <div class="pricing-grid">
-    <div class="price-card" data-reveal style="--d:.1s">
-      <p class="price-name">Free</p>
-      <p class="price-amount">$0</p>
-      <p class="price-period">Forever free, no credit card</p>
+    <div class="price-card featured" data-reveal style="--d:.1s">
+      <p class="price-name">Bloqr</p>
+      <p class="price-amount" style="color:var(--orange)">$0</p>
+      <p class="price-period">All features, no ads, no credit card</p>
       <ul class="price-features">
         <li>App &amp; site blocking</li>
-        <li>Up to 3 scheduled blocks</li>
-        <li>All schedule trigger types (time, WiFi, location…)</li>
-        <li>Quick Block (up to 2 hours or indefinite)</li>
-        <li>Pomodoro focus sessions</li>
-        <li>Usage insights</li>
-        <li>Strict Mode (PIN, wait, timer, charger unlock)</li>
-        <li class="no">Unlimited schedules</li>
-        <li class="no">Strict Mode — emergency code &amp; schedule unlock</li>
-        <li class="no">Ad-free</li>
-      </ul>
-      <a class="price-cta secondary" href="https://play.google.com/store/apps/details?id=com.bloqr">Download Free</a>
-    </div>
-    <div class="price-card featured" data-reveal style="--d:.22s">
-      <div class="price-badge">MOST POPULAR</div>
-      <p class="price-name">Pro</p>
-      <p class="price-amount" style="color:var(--orange)">$2.99</p>
-      <p class="price-period">per month &nbsp;·&nbsp; or $14.99/year</p>
-      <ul class="price-features">
-        <li>Everything in Free</li>
         <li>Unlimited scheduled blocks</li>
-        <li>Unlimited Quick Block duration</li>
-        <li>Full Strict Mode (emergency code &amp; schedule unlock)</li>
-        <li>Daily per-app usage limits (unlimited threshold)</li>
-        <li>Ad-free experience</li>
-        <li>Priority support</li>
+        <li>All schedule trigger types (time, WiFi, location…)</li>
+        <li>Quick Block</li>
+        <li>Pomodoro focus sessions</li>
+        <li>Daily per-app usage limits</li>
+        <li>Usage insights</li>
+        <li>Strict Mode with every unlock option</li>
       </ul>
-      <a class="price-cta primary" href="https://play.google.com/store/apps/details?id=com.bloqr">Get Pro</a>
+      <a class="price-cta primary" href="https://play.google.com/store/apps/details?id=com.bloqr">Download Free</a>
+    </div>
+    <div class="price-card" data-reveal style="--d:.22s">
+      <p class="price-name">Support Bloqr</p>
+      <p class="price-amount">Optional</p>
+      <p class="price-period">One-time purchase in the app, through Google Play</p>
+      <ul class="price-features">
+        <li>You pay once and it never renews</li>
+        <li>Supporter badge in your Profile</li>
+        <li>Unlocks nothing: the app works the same either way</li>
+      </ul>
     </div>
   </div>
 </section>
