@@ -2,766 +2,188 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bloqr — Block Distractions. Own Your Focus.</title>
-  <meta name="description" content="Block distracting apps on a schedule, run Pomodoro focus sessions, and lock yourself in with Strict Mode. The focus app that actually works — for Android." />
-  <meta property="og:title" content="Bloqr — Block Distractions. Own Your Focus." />
-  <meta property="og:description" content="Block apps by schedule, set time limits, and lock yourself in with Strict Mode. Free on Google Play." />
-  <meta property="og:image" content="https://bloqr.app/images/og-feature.png" />
-  <meta property="og:url" content="https://bloqr.app" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bloqr: app and website blocker for Android</title>
+  <meta name="description" content="Bloqr blocks distracting apps and websites on your Android phone, by schedule, daily limit, WiFi network or place. Free, with no ads and no account needed." />
+  <link rel="canonical" href="https://bloqr.app/" />
+  <meta name="theme-color" content="#FF7B3E" />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bloqr.app/" />
+  <meta property="og:title" content="Bloqr: app and website blocker for Android" />
+  <meta property="og:description" content="Block the apps that eat your day. Free, with no ads and no account needed." />
+  <meta property="og:image" content="https://bloqr.app/images/share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="images/icon.png" />
+  <link rel="icon" href="/images/icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    /* ── Reset & base ──────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg:     #0D1320;
-      --card:   #111F34;
-      --border: #1F355A;
-      --orange: #FF7B3E;
-      --blue:   #7AB5FF;
-      --teal:   #82DCC8;
-      --text:   #ECF5FF;
-      --sub:    #89A9CF;
-      --dim:    #4A6A8F;
-    }
-    html { scroll-behavior: smooth; }
-    ::selection { background: rgba(255,123,62,0.35); color: var(--text); }
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-    a { text-decoration: none; color: inherit; }
-    img { display: block; max-width: 100%; }
-
-    /* ── Motion / scroll reveal ───────────────────────────── */
-    [data-reveal] {
-      opacity: 0; transform: translateY(28px);
-      transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
-      transition-delay: var(--d, 0s);
-    }
-    [data-reveal="left"]  { transform: translateX(-40px); }
-    [data-reveal="right"] { transform: translateX(40px); }
-    [data-reveal="scale"] { transform: scale(0.94) translateY(16px); }
-    [data-reveal].is-visible { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) {
-      /* Only suppress autoplay/looping motion (entrance, float, pulse, scroll-reveal).
-         Click/hover-triggered feedback (tilt, shake, button/card hovers) stays on —
-         it's user-initiated and bounded, not the kind of motion this preference targets. */
-      html { scroll-behavior: auto; }
-      [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
-      .hero .badge, .hero h1, .hero .hero-sub, .hero .hero-actions, .hero .hero-visual,
-      .hero-glow, .phone-wrap img, .cta-banner::before {
-        animation: none !important;
-      }
-    }
-
-    /* ── Nav ───────────────────────────────────────────────── */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 0 48px; height: 64px;
-      background: rgba(13,19,32,0.75);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid transparent;
-      transition: background .3s ease, border-color .3s ease, box-shadow .3s ease;
-    }
-    nav.scrolled {
-      background: rgba(13,19,32,0.92);
-      border-bottom-color: var(--border);
-      box-shadow: 0 8px 32px rgba(0,0,0,0.35);
-    }
-    .nav-logo {
-      display: flex; align-items: center; gap: 10px;
-      font-size: 20px; font-weight: 800; letter-spacing: -0.5px;
-    }
-    .nav-logo img { width: 28px; height: 28px; border-radius: 7px; }
-    .nav-links { display: flex; align-items: center; gap: 32px; }
-    .nav-links a { font-size: 14px; font-weight: 600; color: var(--sub); transition: color .2s; }
-    .nav-links a:hover { color: var(--text); }
-    .nav-links a:not(.nav-cta) { position: relative; }
-    .nav-links a:not(.nav-cta)::after {
-      content: ""; position: absolute; left: 0; bottom: -5px;
-      width: 100%; height: 2px; border-radius: 2px;
-      background: var(--orange);
-      transform: scaleX(0); transform-origin: right;
-      transition: transform .28s cubic-bezier(.16,1,.3,1);
-    }
-    .nav-links a:not(.nav-cta):hover::after { transform: scaleX(1); transform-origin: left; }
-    .nav-cta {
-      background: var(--orange) !important; color: #fff !important;
-      padding: 9px 22px; border-radius: 10px; font-weight: 700 !important;
-      transition: transform .2s, box-shadow .2s, filter .2s;
-    }
-    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(255,123,62,0.35); filter: brightness(1.05); }
-    .nav-cta:active { transform: translateY(0) scale(0.97); }
-
-    /* ── Hero ──────────────────────────────────────────────── */
-    .hero {
-      display: grid; grid-template-columns: 1fr 1fr;
-      align-items: center; gap: 48px;
-      max-width: 1140px; margin: 0 auto;
-      padding: 96px 48px 88px;
-    }
-    .hero-text { max-width: 540px; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 20px; padding: 5px 14px;
-      font-size: 11px; font-weight: 700; color: var(--orange);
-      letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 28px;
-    }
-    .hero h1 {
-      font-size: clamp(44px, 5.5vw, 70px);
-      font-weight: 900; line-height: 1.0; letter-spacing: -2.5px;
-      margin-bottom: 24px;
-    }
-    .hero h1 .accent { color: var(--orange); }
-    .hero-sub {
-      font-size: 18px; color: var(--sub); line-height: 1.75;
-      margin-bottom: 40px; max-width: 460px;
-    }
-    .hero-actions { display: flex; flex-direction: column; gap: 20px; }
-    .btn-play {
-      display: inline-flex; align-items: center; gap: 12px;
-      background: var(--text); color: #0D1320;
-      padding: 14px 28px; border-radius: 14px; width: fit-content;
-      transition: transform .2s, box-shadow .2s;
-    }
-    .btn-play:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(255,123,62,0.22); }
-    .btn-play:active { transform: translateY(0) scale(0.97); }
-    .play-icon { width: 22px; height: 22px; flex-shrink: 0; transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
-    .btn-play:hover .play-icon { transform: scale(1.12); }
-    .play-text { display: flex; flex-direction: column; line-height: 1.2; }
-    .play-label { font-size: 10px; font-weight: 500; letter-spacing: 0.5px; color: #555; text-transform: uppercase; }
-    .play-store { font-size: 17px; font-weight: 800; color: #0D1320; }
-    .hero-trust { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-    .trust-item { font-size: 13px; color: var(--dim); font-weight: 500; }
-    .trust-sep { color: var(--border); font-size: 16px; }
-    .hero-visual {
-      display: flex; justify-content: center; align-items: center;
-      position: relative;
-      perspective: 1000px;
-    }
-    .hero-glow {
-      position: absolute; width: 420px; height: 420px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,123,62,0.16) 0%, transparent 70%);
-      pointer-events: none;
-      animation: glow-pulse 5.5s ease-in-out infinite;
-    }
-    .phone-wrap {
-      position: relative; z-index: 2;
-      cursor: pointer; user-select: none; -webkit-user-select: none;
-      transition: transform .35s cubic-bezier(.16,1,.3,1);
-      transform-style: preserve-3d;
-    }
-    .phone-wrap img {
-      width: 284px; border-radius: 28px;
-      box-shadow: 0 36px 88px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,123,62,0.1);
-      animation: phone-float 6s ease-in-out infinite;
-    }
-    .phone-wrap.deny { animation: phone-deny .45s ease; }
-    .phone-toast {
-      position: absolute; top: 38%; left: 50%; z-index: 3;
-      transform: translate(-50%, 10px) scale(0.9);
-      opacity: 0; pointer-events: none; white-space: nowrap;
-      background: rgba(13,19,32,0.94); border: 1px solid var(--orange);
-      border-radius: 12px; padding: 10px 18px;
-      font-size: 13px; font-weight: 700;
-      box-shadow: 0 12px 36px rgba(0,0,0,0.5);
-      transition: opacity .25s ease, transform .3s cubic-bezier(.16,1,.3,1);
-    }
-    .phone-toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
-
-    /* Hero entrance */
-    @keyframes rise-in {
-      from { opacity: 0; transform: translateY(26px); }
-      to   { opacity: 1; transform: none; }
-    }
-    @keyframes glow-pulse {
-      0%, 100% { opacity: .8; transform: scale(1); }
-      50%      { opacity: 1;  transform: scale(1.07); }
-    }
-    @keyframes phone-float {
-      0%, 100% { transform: translateY(0); }
-      50%      { transform: translateY(-10px); }
-    }
-    @keyframes phone-deny {
-      0%, 100% { transform: none; }
-      20% { transform: translateX(-7px) rotate(-1.4deg); }
-      40% { transform: translateX(6px)  rotate(1.1deg); }
-      60% { transform: translateX(-4px) rotate(-0.7deg); }
-      80% { transform: translateX(2px); }
-    }
-    .hero .badge        { animation: rise-in .7s cubic-bezier(.16,1,.3,1) .05s backwards; }
-    .hero h1            { animation: rise-in .7s cubic-bezier(.16,1,.3,1) .15s backwards; }
-    .hero .hero-sub     { animation: rise-in .7s cubic-bezier(.16,1,.3,1) .27s backwards; }
-    .hero .hero-actions { animation: rise-in .7s cubic-bezier(.16,1,.3,1) .39s backwards; }
-    .hero .hero-visual  { animation: rise-in .9s cubic-bezier(.16,1,.3,1) .25s backwards; }
-
-    /* ── Divider ───────────────────────────────────────────── */
-    .divider {
-      height: 1px;
-      background: linear-gradient(to right, transparent, var(--border), transparent);
-    }
-
-    /* ── Screenshots carousel ──────────────────────────────── */
-    .screenshots-section { padding: 88px 0 48px; }
-    .section-label {
-      text-align: center; font-size: 11px; font-weight: 700;
-      letter-spacing: 2px; text-transform: uppercase;
-      color: var(--orange); margin-bottom: 14px;
-    }
-    .section-title {
-      text-align: center; font-size: clamp(28px, 4vw, 44px);
-      font-weight: 800; letter-spacing: -1.5px;
-      margin-bottom: 52px; padding: 0 24px;
-    }
-    /* wrapper handles scroll; track centers when all items fit */
-    .screenshots-wrapper {
-      overflow-x: auto; scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch; scrollbar-width: none;
-      -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
-      mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
-    }
-    .screenshots-wrapper::-webkit-scrollbar { display: none; }
-    .screenshots-track {
-      display: flex; gap: 20px;
-      padding: 0 48px 24px;
-      width: fit-content; min-width: 100%;
-      justify-content: flex-start;
-    }
-    /* Center only when all 5 screenshots fit (5×224 + 4×20 + 2×48 ≈ 1296px) */
-    @media (min-width: 1300px) {
-      .screenshots-track { justify-content: center; }
-    }
-    .screenshot-item { flex: 0 0 auto; scroll-snap-align: start; text-align: center; }
-    .screenshot-item img {
-      width: 224px; border-radius: 24px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.55);
-      transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s ease;
-    }
-    .screenshot-item:hover img {
-      transform: translateY(-8px) scale(1.02);
-      box-shadow: 0 30px 72px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,123,62,0.3);
-    }
-    .screenshot-caption {
-      margin-top: 16px; font-size: 13px; color: var(--sub);
-      font-weight: 600; max-width: 224px;
-      transition: color .3s ease;
-    }
-    .screenshot-item:hover .screenshot-caption { color: var(--text); }
-
-    /* ── Feature showcase (alternating) ───────────────────── */
-    .showcase {
-      max-width: 1100px; margin: 0 auto;
-      padding: 80px 48px; display: flex; flex-direction: column; gap: 96px;
-    }
-    .showcase-row {
-      display: grid; grid-template-columns: 1fr 1fr;
-      align-items: center; gap: 64px;
-    }
-    .showcase-row.reverse { direction: rtl; }
-    .showcase-row.reverse > * { direction: ltr; }
-    .eyebrow {
-      font-size: 11px; font-weight: 700; letter-spacing: 2px;
-      text-transform: uppercase; color: var(--orange); margin-bottom: 16px;
-    }
-    .showcase-text h2 {
-      font-size: clamp(28px, 3.5vw, 46px); font-weight: 800;
-      letter-spacing: -1.5px; line-height: 1.08; margin-bottom: 20px;
-    }
-    .showcase-text p {
-      font-size: 17px; color: var(--sub); line-height: 1.75; max-width: 440px;
-    }
-    .showcase-img { display: flex; justify-content: center; }
-    .showcase-img img {
-      width: 262px; border-radius: 26px;
-      box-shadow: 0 28px 72px rgba(0,0,0,0.55);
-      transition: transform .5s cubic-bezier(.16,1,.3,1), box-shadow .5s ease;
-    }
-    .showcase-img:hover img {
-      transform: scale(1.035) rotate(-0.6deg);
-      box-shadow: 0 34px 84px rgba(0,0,0,0.6), 0 0 44px rgba(255,123,62,0.14);
-    }
-
-    /* ── Feature cards ─────────────────────────────────────── */
-    .features { max-width: 1100px; margin: 0 auto; padding: 48px 48px 100px; }
-    .features-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 16px; margin-top: 52px;
-    }
-    .feature-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 28px;
-      position: relative; overflow: hidden;
-      transition: border-color .25s, transform .25s, box-shadow .25s;
-    }
-    .feature-card::before {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255,123,62,0.09), transparent 65%);
-      opacity: 0; transition: opacity .35s ease;
-    }
-    .feature-card:hover { border-color: var(--orange); transform: translateY(-4px); box-shadow: 0 14px 40px rgba(0,0,0,0.35); }
-    .feature-card:hover::before { opacity: 1; }
-    .feature-icon {
-      font-size: 30px; margin-bottom: 16px; width: fit-content;
-      transition: transform .35s cubic-bezier(.34,1.56,.64,1);
-    }
-    .feature-card:hover .feature-icon { transform: scale(1.18) rotate(-5deg); }
-    .feature-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
-    .feature-card p { font-size: 14px; color: var(--sub); line-height: 1.65; }
-
-    /* ── Pricing ───────────────────────────────────────────── */
-    .pricing { max-width: 900px; margin: 0 auto; padding: 80px 48px 100px; }
-    .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 52px; }
-    .price-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 20px; padding: 36px 32px;
-      display: flex; flex-direction: column;
-      transition: transform .3s cubic-bezier(.16,1,.3,1), border-color .3s, box-shadow .3s;
-    }
-    .price-card:hover { transform: translateY(-5px); border-color: var(--dim); }
-    .price-card.featured {
-      border-color: var(--orange);
-      background: linear-gradient(135deg, #1B1208 0%, #111F34 100%);
-      position: relative;
-      box-shadow: 0 0 44px rgba(255,123,62,0.08);
-    }
-    .price-card.featured:hover {
-      border-color: var(--orange);
-      box-shadow: 0 22px 64px rgba(255,123,62,0.16);
-    }
-    .price-name { font-size: 13px; font-weight: 700; color: var(--sub); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
-    .price-amount { font-size: 44px; font-weight: 900; letter-spacing: -2px; margin-bottom: 6px; }
-    .price-period { font-size: 13px; color: var(--sub); margin-bottom: 28px; }
-    .price-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
-    .price-features li { font-size: 14px; color: var(--sub); display: flex; align-items: flex-start; gap: 10px; }
-    .price-features li::before { content: "✓"; color: var(--teal); font-weight: 800; flex-shrink: 0; }
-    .price-cta {
-      display: block; padding: 14px; border-radius: 12px;
-      margin-top: auto;
-      text-align: center; font-size: 15px; font-weight: 700;
-      transition: transform .2s, box-shadow .2s, filter .2s; cursor: pointer;
-    }
-    .price-cta:hover { transform: translateY(-1px); filter: brightness(1.08); }
-    .price-cta.primary:hover { box-shadow: 0 10px 28px rgba(255,123,62,0.35); }
-    .price-cta:active { transform: scale(0.97); }
-    .price-cta.primary { background: var(--orange); color: #fff; }
-
-    /* ── CTA Banner ────────────────────────────────────────── */
-    .cta-banner {
-      margin: 0 48px 100px;
-      background: linear-gradient(135deg, #1B1208 0%, #111F34 55%, #0A1228 100%);
-      border: 1px solid rgba(255,123,62,0.28);
-      border-radius: 24px; padding: 80px 48px; text-align: center;
-      position: relative; overflow: hidden;
-    }
-    .cta-banner::before {
-      content: ""; position: absolute; pointer-events: none;
-      width: 640px; height: 640px; border-radius: 50%;
-      top: -320px; left: 50%; margin-left: -320px;
-      background: radial-gradient(circle, rgba(255,123,62,0.13), transparent 68%);
-      animation: glow-pulse 6s ease-in-out infinite;
-    }
-    .cta-banner > * { position: relative; }
-    .cta-banner h2 {
-      font-size: clamp(32px, 5vw, 58px); font-weight: 900;
-      letter-spacing: -2px; margin-bottom: 16px;
-    }
-    .cta-banner p { font-size: 17px; color: var(--sub); margin-bottom: 40px; }
-    .cta-actions { display: flex; justify-content: center; }
-
-    /* ── Footer ────────────────────────────────────────────── */
-    footer {
-      border-top: 1px solid var(--border); padding: 36px 48px;
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 16px;
-    }
-    .footer-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; gap: 12px; }
-    .footer-logo { font-size: 16px; font-weight: 800; }
-    .footer-copy { font-size: 13px; color: var(--dim); }
-    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
-    .footer-links a { font-size: 13px; color: var(--sub); transition: color .2s, transform .2s; display: inline-block; }
-    .footer-links a:hover { color: var(--text); transform: translateY(-1px); }
-
-    /* ── Responsive ────────────────────────────────────────── */
-    @media (max-width: 900px) {
-      nav { padding: 0 24px; }
-      .nav-links a:not(.nav-cta) { display: none; }
-
-      .hero { grid-template-columns: 1fr; padding: 60px 24px 48px; text-align: center; }
-      .hero-text { max-width: none; }
-      .hero-sub { margin: 0 auto 40px; }
-      .hero-actions { align-items: center; }
-      .hero-trust { justify-content: center; }
-      .hero-visual { order: -1; }
-      .hero-visual img { width: 220px; }
-      .hero-glow { width: 300px; height: 300px; }
-
-      .screenshots-track { padding: 0 24px 24px; }
-
-      .showcase { padding: 60px 24px; gap: 64px; }
-      .showcase-row { grid-template-columns: 1fr; text-align: center; direction: ltr !important; gap: 36px; }
-      .showcase-text p { max-width: none; }
-      .showcase-img img { width: 210px; }
-
-      .features { padding: 40px 24px 72px; }
-      .features-grid { grid-template-columns: 1fr 1fr; }
-
-      .pricing { padding: 60px 24px 80px; }
-      .pricing-grid { grid-template-columns: 1fr; }
-
-      .cta-banner { margin: 0 24px 72px; padding: 56px 24px; }
-
-      footer { padding: 28px 24px; flex-direction: column; text-align: center; }
-      .footer-links { justify-content: center; }
-    }
-    @media (max-width: 560px) {
-      .features-grid { grid-template-columns: 1fr; }
-      .hero h1 { letter-spacing: -1.5px; }
-    }
-  </style>
-  <noscript><style>[data-reveal] { opacity: 1; transform: none; }</style></noscript>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/site.css" />
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <a class="nav-logo" href="/">
-    <img src="images/icon.png" alt="Bloqr" />
-    Bloqr
-  </a>
-  <div class="nav-links">
-    <a href="#features">Features</a>
-    <a href="#pricing">Pricing</a>
-    <a href="/privacy">Privacy</a>
-    <a href="/terms">Terms</a>
-    <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.bloqr">Get the app</a>
+<header class="top orange">
+  <div class="in">
+    <a class="logo" href="/"><img src="/images/icon.png" alt="" width="36" height="36" />Bloqr</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#blocking">Blocking</a></li>
+        <li><a href="#strict-mode">Strict Mode</a></li>
+        <li><a href="#price">Price</a></li>
+        <li><a href="#questions">Questions</a></li>
+      </ul>
+    </nav>
   </div>
-</nav>
+</header>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-text">
-    <div class="badge">📱 Free on Google Play</div>
-    <h1>Block distractions.<br><span class="accent">Own your focus.</span></h1>
-    <p class="hero-sub">Schedule blocking, run Pomodoro sessions, and lock yourself in with Strict Mode — so you actually follow through.</p>
-    <div class="hero-actions">
-      <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.bloqr">
-        <svg class="play-icon" viewBox="0 0 24 24" fill="#0D1320">
-          <path d="M3.18 23.76c.37.2.8.21 1.19.03l12.74-7.37-2.8-2.8L3.18 23.76zM.5 1.06C.19 1.4 0 1.93 0 2.61v18.78c0 .68.19 1.21.5 1.55l.08.07 10.52-10.52v-.25L.58.99.5 1.06zm16.83 10.56L14.31 8.6l-10.52-6.07c-.4-.22-.83-.22-1.2-.02L14.31 13l3-1.38zM20.66 10.43l-3.5-2.02-3.14 3.14 3.14 3.14 3.52-2.03c1-.58 1-.53 0-2.23z"/>
-        </svg>
-        <div class="play-text">
-          <span class="play-label">Get it on</span>
-          <span class="play-store">Google Play</span>
-        </div>
+<main>
+
+<section class="hero orange">
+  <div class="in">
+    <div class="copy">
+      <h1>Block the apps that eat your day.</h1>
+      <p class="lead">Choose the apps and websites, and when they are off limits. The next time you open one on autopilot, this is what you see.</p>
+      <a class="play" href="https://play.google.com/store/apps/details?id=com.bloqr">
+        <svg viewBox="0 0 22 24" fill="currentColor" aria-hidden="true"><path d="M2 1.6v20.8c0 1 1.1 1.6 2 1.1l17-10.4c.8-.5.8-1.7 0-2.2L4 .5C3.100 0 2 .6 2 1.600z"/></svg>
+        Get it on Google Play
       </a>
-      <div class="hero-trust">
-        <span class="trust-item">🔒 Privacy-first</span>
-        <span class="trust-sep">·</span>
-        <span class="trust-item">📴 Works offline</span>
-        <span class="trust-sep">·</span>
-        <span class="trust-item">✅ No ads</span>
-      </div>
+      <p class="facts">Free, no ads, no account needed. Android 7 or newer.</p>
     </div>
-  </div>
-  <div class="hero-visual">
-    <div class="hero-glow"></div>
-    <div class="phone-wrap" id="hero-phone" title="Try to open a distraction">
-      <img src="images/s-home.png" alt="Bloqr home screen — Quick Block active" loading="eager" draggable="false" />
-      <div class="phone-toast" id="phone-toast">🛡️ Distraction blocked</div>
+    <div class="shot">
+      <div class="phone"><img src="/images/block.webp" width="744" height="1653" alt="Bloqr block screen covering YouTube, with the reason and the time the block ends" /></div>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
-
-<!-- SCREENSHOTS -->
-<section class="screenshots-section">
-  <p class="section-label" data-reveal>The full picture</p>
-  <h2 class="section-title" data-reveal style="--d:.08s">Every feature you need<br>to take back your time</h2>
-  <div class="screenshots-wrapper">
-    <div class="screenshots-track">
-      <div class="screenshot-item" data-reveal style="--d:.05s">
-        <img src="images/s-home.png" alt="Quick Block and home dashboard" loading="lazy" />
-        <p class="screenshot-caption">Quick Block &amp; dashboard</p>
-      </div>
-      <div class="screenshot-item" data-reveal style="--d:.13s">
-        <img src="images/s-focus.png" alt="Pomodoro focus session timer" loading="lazy" />
-        <p class="screenshot-caption">Pomodoro with app lock</p>
-      </div>
-      <div class="screenshot-item" data-reveal style="--d:.21s">
-        <img src="images/s-strict.png" alt="Strict Mode active screen" loading="lazy" />
-        <p class="screenshot-caption">Strict Mode — no cheating</p>
-      </div>
-      <div class="screenshot-item" data-reveal style="--d:.29s">
-        <img src="images/s-location.png" alt="Location-based blocking" loading="lazy" />
-        <p class="screenshot-caption">Location &amp; WiFi triggers</p>
-      </div>
-      <div class="screenshot-item" data-reveal style="--d:.37s">
-        <img src="images/s-stats.png" alt="Usage insights and screen time" loading="lazy" />
-        <p class="screenshot-caption">Usage insights &amp; trends</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- SHOWCASE -->
-<section class="showcase" id="features">
-
-  <div class="showcase-row">
-    <div class="showcase-text" data-reveal="left">
-      <p class="eyebrow">Blocking</p>
-      <h2>Block any app,<br>any time.</h2>
-      <p>Schedule blocking by time window, WiFi network, or GPS location. Set daily time limits. Quick Block locks everything in one tap when you need to focus right now.</p>
-    </div>
-    <div class="showcase-img" data-reveal="right" style="--d:.1s">
-      <img src="images/s-home.png" alt="App blocking screen" loading="lazy" />
-    </div>
-  </div>
-
-  <div class="showcase-row reverse">
-    <div class="showcase-text" data-reveal="right">
-      <p class="eyebrow">Focus Sessions</p>
-      <h2>Deep focus with<br>Pomodoro built in.</h2>
-      <p>Work/break intervals with automatic app blocking during work rounds. Custom durations, round tracking, and end-of-session alerts — all without leaving the zone.</p>
-    </div>
-    <div class="showcase-img" data-reveal="left" style="--d:.1s">
-      <img src="images/s-focus.png" alt="Pomodoro timer screen" loading="lazy" />
-    </div>
-  </div>
-
-  <div class="showcase-row">
-    <div class="showcase-text" data-reveal="left">
-      <p class="eyebrow">Strict Mode</p>
-      <h2>Lock yourself in.<br>No excuses.</h2>
-      <p>Activate Strict Mode and blocking can't be disabled until the timer expires, the charger is plugged in, or you enter your emergency code. You committed — the app holds you to it.</p>
-    </div>
-    <div class="showcase-img" data-reveal="right" style="--d:.1s">
-      <img src="images/s-strict.png" alt="Strict Mode screen" loading="lazy" />
-    </div>
-  </div>
-
-  <div class="showcase-row reverse">
-    <div class="showcase-text" data-reveal="right">
-      <p class="eyebrow">Insights</p>
-      <h2>Know where your<br>time actually goes.</h2>
-      <p>Daily and weekly screen time by app, blocked attempt counts, notification totals, and your longest uninterrupted focus window. Data that drives change.</p>
-    </div>
-    <div class="showcase-img" data-reveal="left" style="--d:.1s">
-      <img src="images/s-stats.png" alt="Insights screen showing 56h screen time" loading="lazy" />
-    </div>
-  </div>
-
-</section>
-
-<!-- FEATURE CARDS -->
-<section class="features">
-  <div class="divider"></div>
-  <p class="section-label" data-reveal style="margin-top:56px">Everything included</p>
-  <h2 class="section-title" data-reveal style="--d:.08s">Built for people who<br>are serious about focus</h2>
-  <div class="features-grid">
-    <div class="feature-card" data-reveal style="--d:0.05s">
-      <div class="feature-icon">⏰</div>
-      <h3>Scheduled Blocking</h3>
-      <p>Recurring block windows by day, time, WiFi network, or GPS location. Activates automatically — no willpower required.</p>
-    </div>
-    <div class="feature-card" data-reveal style="--d:0.13s">
-      <div class="feature-icon">⚡</div>
-      <h3>Quick Block</h3>
-      <p>One tap to block all selected apps for 15 min, 1 hour, or until you manually stop. Instant focus, zero setup.</p>
-    </div>
-    <div class="feature-card" data-reveal style="--d:0.21s">
-      <div class="feature-icon">🔒</div>
-      <h3>Strict Mode</h3>
-      <p>Prevents disabling blocks, editing rules, or killing the app while active. You're committed — and that's exactly the point.</p>
-    </div>
-    <div class="feature-card" data-reveal style="--d:0.05s">
-      <div class="feature-icon">🍅</div>
-      <h3>Pomodoro Timer</h3>
-      <p>Built-in focus sessions with app blocking during work rounds and automatic break tracking.</p>
-    </div>
-    <div class="feature-card" data-reveal style="--d:0.13s">
-      <div class="feature-icon">📊</div>
-      <h3>Usage Insights</h3>
-      <p>Screen time trends, top apps, notification counts, and pickup tracking — all on your device, private.</p>
-    </div>
-    <div class="feature-card" data-reveal style="--d:0.21s">
-      <div class="feature-icon">🌐</div>
-      <h3>Site Blocking</h3>
-      <p>Block specific domains and keywords inside Android browsers. Follows you into Chrome, Firefox, and more.</p>
-    </div>
-    <div class="feature-card" data-reveal style="--d:0.05s">
-      <div class="feature-icon">📍</div>
-      <h3>Location Triggers</h3>
-      <p>Geofence-based blocking that activates when you arrive at a location — work, school, the library.</p>
-    </div>
-    <div class="feature-card" data-reveal style="--d:0.13s">
-      <div class="feature-icon">🔔</div>
-      <h3>Notification Blocking</h3>
-      <p>Silence notifications from blocked apps entirely so you're not pulled back in through the notification shade.</p>
-    </div>
-    <div class="feature-card" data-reveal style="--d:0.21s">
-      <div class="feature-icon">🌍</div>
-      <h3>12 Languages</h3>
-      <p>Full UI in EN, PT, ES, FR, DE, IT, JA, KO, AR, RU, TR, ID — set automatically from your system language.</p>
-    </div>
-  </div>
-</section>
-
-<!-- PRICING -->
-<section class="pricing" id="pricing">
-  <p class="section-label" data-reveal>Pricing</p>
-  <h2 class="section-title">Every feature is free.<br>Supporting is optional.</h2>
-  <div class="pricing-grid">
-    <div class="price-card featured" data-reveal style="--d:.1s">
-      <p class="price-name">Bloqr</p>
-      <p class="price-amount" style="color:var(--orange)">$0</p>
-      <p class="price-period">All features, no ads, no credit card</p>
-      <ul class="price-features">
-        <li>App &amp; site blocking</li>
-        <li>Unlimited scheduled blocks</li>
-        <li>All schedule trigger types (time, WiFi, location…)</li>
-        <li>Quick Block</li>
-        <li>Pomodoro focus sessions</li>
-        <li>Daily per-app usage limits</li>
-        <li>Usage insights</li>
-        <li>Strict Mode with every unlock option</li>
-      </ul>
-      <a class="price-cta primary" href="https://play.google.com/store/apps/details?id=com.bloqr">Download Free</a>
-    </div>
-    <div class="price-card" data-reveal style="--d:.22s">
-      <p class="price-name">Support Bloqr</p>
-      <p class="price-amount">Optional</p>
-      <p class="price-period">One-time purchase in the app, through Google Play</p>
-      <ul class="price-features">
-        <li>You pay once and it never renews</li>
-        <li>Supporter badge in your Profile</li>
-        <li>Unlocks nothing: the app works the same either way</li>
+<section class="band" id="blocking">
+  <div class="in pair">
+    <div>
+      <h2>Decide once. Bloqr remembers for you.</h2>
+      <p class="lead">Start a block by hand, or set a rule and let it start by itself, even with the app closed.</p>
+      <ul class="rows">
+        <li><h3>Quick Block</h3><p>On now, for 15 minutes, a few hours, or until you turn it off.</p></li>
+        <li><h3>Time window</h3><p>The days and hours you pick, including overnight.</p></li>
+        <li><h3>Usage limit</h3><p>Blocks an app once you have used up its minutes for today.</p></li>
+        <li><h3>Open limit</h3><p>Blocks an app after you have opened it too many times today.</p></li>
+        <li><h3>WiFi network</h3><p>Blocks while you are connected to the office or school WiFi.</p></li>
+        <li><h3>Location</h3><p>Blocks when you arrive at a place on the map, or when you leave it.</p></li>
       </ul>
     </div>
+    <div class="phone"><img src="/images/home.webp" width="744" height="1653" loading="lazy" alt="Blocking tab with a Quick Block running and two schedules below it" /></div>
   </div>
 </section>
 
-<div class="divider" style="max-width:1100px;margin:0 auto 100px;"></div>
+<section class="band navy" id="strict-mode">
+  <div class="in pair flip">
+    <div class="phone"><img src="/images/strict.webp" width="744" height="1653" loading="lazy" alt="Strict Mode asking for the charger before it unlocks" /></div>
+    <div>
+      <h2>Strict Mode, for the days you would give in.</h2>
+      <p class="lead">It locks your rules, so you can’t edit, pause or delete them on impulse. You choose beforehand what it takes to unlock them.</p>
+      <ul class="rows">
+        <li><h3>PIN code</h3><p>The easy way out: a code that works at any time.</p></li>
+        <li><h3>Wait countdown</h3><p>You sit through a countdown on screen first.</p></li>
+        <li><h3>Timer</h3><p>The rules stay locked until the time runs out. Up to 7 days.</p></li>
+        <li><h3>Charger</h3><p>You have to get up and plug the phone in.</p></li>
+        <li><h3>Follow schedules</h3><p>Locked for as long as the schedules you pick are active.</p></li>
+      </ul>
+      <p class="note">You can also have it block Android Settings. It is still your phone, though: Strict Mode never stops you from uninstalling Bloqr.</p>
+    </div>
+  </div>
+</section>
 
-<!-- CTA -->
-<section class="cta-banner" data-reveal="scale">
-  <h2>Ready to reclaim<br><span style="color:var(--orange)">your focus?</span></h2>
-  <p>Free to download. No account required to get started.</p>
-  <div class="cta-actions">
-    <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.bloqr">
-      <svg class="play-icon" viewBox="0 0 24 24" fill="#0D1320">
-        <path d="M3.18 23.76c.37.2.8.21 1.19.03l12.74-7.37-2.8-2.8L3.18 23.76zM.5 1.06C.19 1.4 0 1.93 0 2.61v18.78c0 .68.19 1.21.5 1.55l.08.07 10.52-10.52v-.25L.58.99.5 1.06zm16.83 10.56L14.31 8.6l-10.52-6.07c-.4-.22-.83-.22-1.2-.02L14.31 13l3-1.38zM20.66 10.43l-3.5-2.02-3.14 3.14 3.14 3.14 3.52-2.03c1-.58 1-.53 0-2.23z"/>
-      </svg>
-      <div class="play-text">
-        <span class="play-label">Get it on</span>
-        <span class="play-store">Google Play</span>
-      </div>
+<section class="panels" aria-label="Focus sessions and Insights">
+  <div class="panel blue">
+    <div>
+      <h2>Work in rounds, with the distractions off.</h2>
+      <p>Focus Session is a Pomodoro timer that blocks your apps while you work and lets them back in for the break.</p>
+    </div>
+    <div class="shot"><div class="phone"><img src="/images/focus.webp" width="744" height="1653" loading="lazy" alt="Focus Session timer running, round one of four" /></div></div>
+  </div>
+  <div class="panel teal">
+    <div>
+      <h2>See where the hours went.</h2>
+      <p>Insights shows your screen time by hour, day and app, and compares it with last week. The history stays on your phone.</p>
+    </div>
+    <div class="shot"><div class="phone"><img src="/images/insights.webp" width="744" height="1653" loading="lazy" alt="Insights screen with sample data: seven days of screen time and the most used apps" /></div></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Also in the app</h2>
+    <ul class="also">
+      <li><h3>Websites and keywords</h3><p>Block a site, or any address with a word in it, in Chrome, Edge, Brave, Samsung Internet and others.</p></li>
+      <li><h3>Whole categories</h3><p>Social media, games, shopping and more, all in one go.</p></li>
+      <li><h3>Allowlist</h3><p>Turn it around: only the apps you pick can open.</p></li>
+      <li><h3>Notifications</h3><p>Silence the apps you block, so they can’t pull you back in.</p></li>
+      <li><h3>New apps</h3><p>Apps you install later can be blocked automatically.</p></li>
+      <li><h3>12 languages</h3><p>English, Português, Español, Français, Deutsch, Italiano, Bahasa Indonesia, Türkçe, Русский, 日本語, 한국어 and العربية.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band navy" id="price">
+  <div class="in price">
+    <h2>Free. All&nbsp;of&nbsp;it.</h2>
+    <div>
+      <p>Every feature on this page is included. There are no ads, no subscription and no paid version.</p>
+      <p>If Bloqr helps you, there is an optional one-time purchase in the app (about US$3.50) that supports its development. It adds a badge to your profile and unlocks nothing else.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="questions">
+  <div class="in faq">
+    <h2>Before you install</h2>
+    <div class="list">
+      <details open>
+        <summary>Why does it need the Accessibility permission?</summary>
+        <p>It is how an Android app can tell which app is on screen without root. Bloqr uses it to see which app is open and, in browsers, the address of the page. That information never leaves your phone.</p>
+      </details>
+      <details open>
+        <summary>What leaves my phone?</summary>
+        <p>If you choose to sign in with Google, a copy of your rules and schedules is saved to your account. The app also sends anonymous usage data, which you can turn off in the Profile tab. The <a href="/privacy">Privacy Policy</a> lists everything.</p>
+      </details>
+      <details>
+        <summary>Does it work offline?</summary>
+        <p>Yes. Blocking happens on the phone and needs no internet connection.</p>
+      </details>
+      <details>
+        <summary>Can I get around it?</summary>
+        <p>You can turn a block off whenever you like, unless Strict Mode is on. Then you have to unlock it the way you chose. It is still your phone, though: uninstalling Bloqr or taking away its permissions ends every block.</p>
+      </details>
+      <details>
+        <summary>Is there an iPhone version?</summary>
+        <p>No. Bloqr is for Android 7 and newer.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="band orange last">
+  <div class="in">
+    <h2>Pick one app to start with.</h2>
+    <a class="play" href="https://play.google.com/store/apps/details?id=com.bloqr">
+      <svg viewBox="0 0 22 24" fill="currentColor" aria-hidden="true"><path d="M2 1.600v20.800c0 1 1.100 1.600 2 1.100l17-10.400c.8-.5.8-1.700 0-2.200L4 .5C3.100 0 2 .6 2 1.600z"/></svg>
+      Get it on Google Play
     </a>
   </div>
 </section>
 
-<!-- FOOTER -->
+</main>
+
 <footer>
-  <div class="footer-left">
-    <img src="images/icon.png" alt="" style="width:24px;height:24px;border-radius:6px;" />
-    <span class="footer-logo">Bloqr</span>
-    <span class="footer-copy">© 2026 All rights reserved.</span>
-  </div>
-  <div class="footer-links">
-    <a href="/privacy">Privacy Policy</a>
-    <a href="/terms">Terms of Service</a>
-    <a href="/data-deletion">Data Deletion</a>
-    <a href="mailto:support@bloqr.app">support@bloqr.app</a>
+  <div class="in">
+    <span>© 2026 Bloqr</span>
+    <ul>
+      <li><a href="/privacy">Privacy Policy</a></li>
+      <li><a href="/terms">Terms of Service</a></li>
+      <li><a href="/data-deletion/">Delete your data</a></li>
+      <li><a href="mailto:support@bloqr.app">support@bloqr.app</a></li>
+    </ul>
   </div>
 </footer>
-
-<script>
-(function () {
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Nav elevation on scroll
-  var nav = document.querySelector('nav');
-  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 8); }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  // Scroll reveal
-  var revealEls = document.querySelectorAll('[data-reveal]');
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    revealEls.forEach(function (el) { io.observe(el); });
-  }
-
-  // Feature cards: cursor-following glow
-  if (window.matchMedia('(pointer: fine)').matches) {
-    document.querySelectorAll('.feature-card').forEach(function (card) {
-      card.addEventListener('mousemove', function (e) {
-        var r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      });
-    });
-  }
-
-  // Hero phone: 3D tilt on pointer + "distraction blocked" easter egg
-  var phone = document.getElementById('hero-phone');
-  var toast = document.getElementById('phone-toast');
-  var visual = phone.parentElement;
-
-  if (window.matchMedia('(pointer: fine)').matches) {
-    visual.addEventListener('mousemove', function (e) {
-      var r = visual.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5;
-      var y = (e.clientY - r.top) / r.height - 0.5;
-      phone.style.transform = 'rotateY(' + (x * 10) + 'deg) rotateX(' + (y * -10) + 'deg)';
-    });
-    visual.addEventListener('mouseleave', function () {
-      phone.style.transform = '';
-    });
-  }
-
-  var blockedCount = 0;
-  var toastTimer;
-  var messages = [
-    '🛡️ Distraction blocked',
-    '🛡️ Blocked again',
-    '🚫 Still blocked',
-    '🔒 Strict Mode: nice try',
-    '🧘 Go do something great'
-  ];
-  phone.addEventListener('click', function () {
-    blockedCount++;
-    var msg = messages[Math.min(blockedCount, messages.length) - 1];
-    toast.textContent = msg + (blockedCount > 1 ? '  ×' + blockedCount : '');
-    toast.classList.add('show');
-    phone.classList.remove('deny');
-    void phone.offsetWidth;
-    phone.classList.add('deny');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1600);
-  });
-})();
-</script>
 
 </body>
 </html>
