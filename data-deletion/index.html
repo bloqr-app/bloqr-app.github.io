@@ -27,10 +27,10 @@
 
 <main>
   <h1>Delete Your Data</h1>
-  <p class="updated">Last updated: December 25, 2026</p>
+  <p class="updated">Last updated: December 26, 2026</p>
 
   <div class="highlight">
-    <p>Uninstalling the app immediately deletes everything stored on your device. If you signed in with Google, your account and a copy of your blocking rules and schedules are also on our servers: email us to delete them.</p>
+    <p>Uninstalling the app immediately deletes everything stored on your device. If you signed in with Google, your account and a copy of your blocking rules and schedules are also on our servers. To delete them, use Profile → Delete account in the app (version 1.2.0 and later) or email us. Do this before uninstalling, because uninstalling does not delete your account.</p>
   </div>
 
   <h2>What data Bloqr holds about you</h2>
@@ -65,14 +65,14 @@
       <tr>
         <td><strong>Account, copy of your app rules and schedules, and Strict Mode emergency code hashes from older versions</strong> (only if you signed in with Google)</td>
         <td>Our servers (Supabase)</td>
-        <td>Email us (see below)</td>
-        <td><span class="badge badge-yellow">Deleted within 30 days</span></td>
+        <td>In the app: Profile → Delete account, or email us (see below)</td>
+        <td><span class="badge badge-yellow">Right away in the app, within 30 days by email</span></td>
       </tr>
       <tr>
         <td><strong>Purchase history (support purchase and any past subscription)</strong></td>
         <td>RevenueCat servers</td>
-        <td>Email us (see below)</td>
-        <td><span class="badge badge-yellow">Deleted within 30 days</span></td>
+        <td>If you signed in, in the app: Profile → Delete account. Otherwise, email us (see below)</td>
+        <td><span class="badge badge-yellow">Right away in the app, within 30 days by email</span></td>
       </tr>
       <tr>
         <td><strong>Ad interaction data (versions 1.0.1 and earlier only)</strong></td>
@@ -88,21 +88,29 @@
   <div class="step">
     <div class="step-num">1</div>
     <div class="step-body">
-      <strong>Delete local data — uninstall Bloqr</strong>
-      <span>Go to Android Settings → Apps → Bloqr → Uninstall. All blocking rules, schedules, usage stats, and preferences stored on your device are permanently deleted immediately.</span>
+      <strong>Delete your account in the app</strong>
+      <span>If you used "Sign in with Google", open Bloqr 1.2.0 or later and go to Profile → Account → Delete account. This erases your account (account ID, email address, name, and profile picture link), the copy of your app blocking rules and schedules, the one-way hashes of any Strict Mode emergency codes from older versions, and your record at RevenueCat. It cannot be undone. Blocks on the phone stay and keep working.</span>
     </div>
   </div>
 
   <div class="step">
     <div class="step-num">2</div>
     <div class="step-body">
-      <strong>Delete your account and server-side data — send us an email</strong>
-      <span>If you used "Sign in with Google", we hold your account (account ID, email address, name, and profile picture link) and a copy of your app blocking rules and schedules. If you used Strict Mode emergency codes in an older version, we also hold a one-way hash of each code. Send a deletion request to <a href="mailto:support@bloqr.app">support@bloqr.app</a> with the subject line <em>"Data Deletion Request"</em> from the Google account you used to sign in. We will delete your account and everything stored with it, and request removal from RevenueCat within 30 days and confirm by email.</span>
+      <strong>No access to the app? Send us an email</strong>
+      <span>Write to <a href="mailto:support@bloqr.app">support@bloqr.app</a> with the subject line <em>"Data Deletion Request"</em> from the Google account you used to sign in. We will delete the same data, request removal from RevenueCat within 30 days, and confirm by email.</span>
     </div>
   </div>
 
   <div class="step">
     <div class="step-num">3</div>
+    <div class="step-body">
+      <strong>Delete local data: uninstall Bloqr</strong>
+      <span>Go to Android Settings → Apps → Bloqr → Uninstall. All blocking rules, schedules, usage stats, and preferences stored on your device are permanently deleted immediately.</span>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">4</div>
     <div class="step-body">
       <strong>Delete Google advertising data (optional)</strong>
       <span>The current version of Bloqr shows no ads. Versions 1.0.1 and earlier used Google AdMob. To manage or reset your advertising ID, visit <a href="https://myaccount.google.com/data-and-privacy" target="_blank" rel="noopener">myaccount.google.com/data-and-privacy</a> or go to Android Settings → Google → Ads → Delete advertising ID.</span>
