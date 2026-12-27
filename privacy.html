@@ -30,7 +30,7 @@
   <p class="updated">Last updated: December 26, 2026</p>
 
   <div class="highlight">
-    <p>Blocking happens on your device, and you can use Bloqr without an account. Data goes to our servers in two cases: if you sign in with Google, we store your account and a copy of your blocking rules and schedules; and, starting with version 1.0.2, the app sends anonymous usage data, which you can turn off in the Profile tab.</p>
+    <p>Blocking happens on your device, and you can use Bloqr without an account. Data goes to our servers in two cases: if you sign in with Google, we store your account and a copy of your blocking rules (including, in versions after 1.2.0, the websites and keywords you block) and schedules; and, starting with version 1.0.2, the app sends anonymous usage data, which you can turn off in the Profile tab.</p>
   </div>
 
   <h2>1. Who We Are</h2>
@@ -41,7 +41,7 @@
   <p><strong>If you sign in with Google (optional)</strong>, we store:</p>
   <ul>
     <li><strong>Your account</strong> — an account ID and the basic profile Google shares with us: email address, name, and profile picture link. We never receive your Google password.</li>
-    <li><strong>A copy of your configuration</strong> — so that you can restore it on another device. It contains your app blocking rules (the names of the apps) and your schedules (names, days, times, and limits). If a schedule is triggered by a place or a WiFi network, it also contains the coordinates and radius of that place or the name of that network. It is updated when you change your rules or schedules.</li>
+    <li><strong>A copy of your configuration</strong> — so that you can restore it on another device. It contains your app blocking rules (the names of the apps) and your schedules (names, days, times, and limits). In versions after 1.2.0, it also contains the websites and keywords you chose to block. If a schedule is triggered by a place or a WiFi network, it also contains the coordinates and radius of that place or the name of that network. It is updated when you change your rules or schedules, and may be sent again when you open the app.</li>
     <li><strong>Strict Mode emergency codes</strong> — only if you used this feature in an older version that offered it: a one-way hash of the code, which was also sent to your email address through the email provider Resend.</li>
   </ul>
   <p>Signing out stops the copying, but does not delete what is already stored. See <a href="#rights">Your Rights</a> to have it deleted.</p>
@@ -53,7 +53,7 @@
     <li>App version, Android version, language, and a random ID created when the app is installed. This ID is not your advertising ID and is not stored with your account</li>
   </ul>
   <p>As with any internet service, our hosting provider processes your IP address when your device connects to it. We do not store it with the usage data.</p>
-  <p><strong>What we do not receive:</strong> the websites you visit or block, your screen time, the content of your notifications, your PIN, your WiFi passwords, or a history of where you have been.</p>
+  <p><strong>What we do not receive:</strong> the websites you visit, your screen time, the content of your notifications, your PIN, your WiFi passwords, or a history of where you have been.</p>
 
   <h2>3. Data Stored on Your Device</h2>
   <p>Bloqr keeps the following in the app's private storage, which Android does not let other apps read:</p>
@@ -63,7 +63,7 @@
     <li><strong>Focus session history</strong> — completed Pomodoro sessions and total focus time</li>
     <li><strong>App preferences</strong> — language, PIN, and feature settings</li>
   </ul>
-  <p>Your rules, schedules, statistics, and focus history are not sent to us unless you sign in with Google. If you do, only the app blocking rules and schedules are copied, as described in section 2.</p>
+  <p>Your rules, schedules, statistics, and focus history are not sent to us unless you sign in with Google. If you do, only the blocking rules and schedules are copied, as described in section 2.</p>
 
   <h2>4. Android Permissions</h2>
   <p>Bloqr requests the following Android permissions, used solely to provide the app's core functionality:</p>
