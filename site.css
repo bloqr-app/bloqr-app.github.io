@@ -179,6 +179,9 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; color: v
   .doc td:nth-child(2)::before { content: 'Where: '; color: var(--ink-soft); }
   .doc td:nth-child(3)::before { content: 'To delete: '; color: var(--ink-soft); }
   .doc td:nth-child(4)::before { content: 'Retention: '; color: var(--ink-soft); }
+  .doc:lang(pt) td:nth-child(2)::before { content: 'Onde: '; }
+  .doc:lang(pt) td:nth-child(3)::before { content: 'Para excluir: '; }
+  .doc:lang(pt) td:nth-child(4)::before { content: 'Prazo: '; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
