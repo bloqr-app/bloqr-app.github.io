@@ -23,7 +23,7 @@
 </head>
 <body>
 
-<header class="top orange">
+<header class="top orange bar">
   <div class="in">
     <a class="logo" href="/"><img src="/images/logo.svg" alt="" width="27" height="36" />Bloqr</a>
     <nav aria-label="Main">
@@ -34,6 +34,16 @@
         <li><a href="#questions">Questions</a></li>
       </ul>
     </nav>
+    <a class="get" href="https://play.google.com/store/apps/details?id=com.bloqr">Install</a>
+    <details class="menu">
+      <summary><span>Menu</span><span>Close</span></summary>
+      <ul onclick="this.parentNode.open = false">
+        <li><a href="#blocking">Blocking</a></li>
+        <li><a href="#strict-mode">Strict Mode</a></li>
+        <li><a href="#price">Price</a></li>
+        <li><a href="#questions">Questions</a></li>
+      </ul>
+    </details>
   </div>
 </header>
 
@@ -139,11 +149,11 @@
     <div class="list">
       <details open>
         <summary>Why does it need the Accessibility permission?</summary>
-        <p>It is how an Android app can tell which app is on screen without root. Bloqr uses it to see which app is open and, in browsers, the address of the page. That information never leaves your phone.</p>
+        <p>It is how Bloqr can tell, the moment you open something, which app is on screen and, in browsers, the address of the page. The check happens on your phone, and we never receive that information.</p>
       </details>
       <details open>
         <summary>What leaves my phone?</summary>
-        <p>If you choose to sign in with Google, a copy of your rules and schedules is saved to your account. The app also sends anonymous usage data, which you can turn off in the Profile tab. The <a href="/privacy">Privacy Policy</a> lists everything.</p>
+        <p>The apps you open and the pages you visit never do. If you choose to sign in with Google, a copy of your schedules and of the apps, websites and keywords you block is saved to your account. The app also sends anonymous usage data, such as errors, which you can turn off in the Profile tab. The <a href="/privacy">Privacy Policy</a> lists everything.</p>
       </details>
       <details>
         <summary>Does it work offline?</summary>
